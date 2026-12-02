@@ -32,7 +32,9 @@ flowchart LR
 ---
 
 ## UC-1 Logga in
+
 **Aktör:** Butikspersonal, Samordnare, Admin
+
 **Förvillkor:** Användaren har ett aktivt konto som admin har skapat.
 
 **Huvudflöde:**
@@ -50,7 +52,9 @@ flowchart LR
 ---
 
 ## UC-2 Registrera inlämnat plagg
+
 **Aktör:** Butikspersonal
+
 **Förvillkor:** Användaren är inloggad och kopplad till en butik. Det finns aktiva regler för skick och pris.
 
 **Huvudflöde:**
@@ -62,8 +66,8 @@ flowchart LR
 6. Systemet sparar plagget med status "Till salu", kopplat till användarens butik, och visar en plaggkod.
 
 **Alternativa flöden:**
-- 5a. Användaren ändrar priset och skriver en motivering. Systemet sparar både föreslaget och ändrat pris.
 - 2a. Kunden lämnar in flera plagg. Användaren väljer "Spara och registrera nästa".
+- 5a. Användaren ändrar priset och skriver en motivering. Systemet sparar både föreslaget och ändrat pris.
 
 **Felflöden:**
 - 2b. Plagget uppfyller inte kraven (fel varumärke, trasigt, fel säsong): användaren väljer "Neka" och anger orsak. Plagget sparas som "Nekat".
@@ -73,7 +77,9 @@ flowchart LR
 ---
 
 ## UC-3 Uppdatera plaggets status
+
 **Aktör:** Butikspersonal
+
 **Förvillkor:** Användaren är inloggad. Plagget finns i användarens egen butik.
 
 **Huvudflöde:**
@@ -93,7 +99,9 @@ flowchart LR
 ---
 
 ## UC-4 Sätta regler för skick och pris
+
 **Aktör:** Samordnare
+
 **Förvillkor:** Användaren är inloggad som samordnare.
 
 **Huvudflöde:**
@@ -113,7 +121,9 @@ flowchart LR
 ---
 
 ## UC-5 Följa statistik per butik
+
 **Aktör:** Samordnare
+
 **Förvillkor:** Användaren är inloggad som samordnare. Det finns registrerade plagg.
 
 **Huvudflöde:**
@@ -130,7 +140,9 @@ flowchart LR
 ---
 
 ## UC-6 Hantera användare och butiker
+
 **Aktör:** Admin
+
 **Förvillkor:** Användaren är inloggad som admin.
 
 **Huvudflöde:**
