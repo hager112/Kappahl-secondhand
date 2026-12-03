@@ -125,5 +125,3 @@ flowchart LR
 
 1. **Andel sålda plagg per butik inom 30 dagar.** Visar om gemensamma prisregler gör att plaggen säljs. Mäts från `RegisteredAt` och `SoldAt`.
 2. **Tid att registrera ett plagg.** Målet är under en minut (Amiras behov). Mäts som tiden från att formuläret öppnas tills plagget sparas.
-
-*För VG mäts båda på riktigt i Del B och resultatet redovisas i README.*
