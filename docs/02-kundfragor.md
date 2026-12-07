@@ -1,7 +1,5 @@
 # 02 – Kundfrågor
 
-Frågorna ställdes på Learnpoint 30 nov. Kunden (Kim, samordnare cirkulära affärer) svarade 7 dec.
-
 ## Sammanfattning: det viktigaste som ändrades
 
 | Före svaren | Efter svaren |
