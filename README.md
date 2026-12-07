@@ -4,7 +4,7 @@ Verktyg för inlämning, gradering och prissättning av second hand-barnkläder 
 
 ## Länkar
 - **Klickbar prototyp:** https://claude.ai/artifact/NxF2GdSUaUwdcXQ52KWqpT
-- **GitHub Project:** https://github.com/hager112/Kappahl-secondhand/projects
+- **GitHub Project:** https://github.com/users/hager112/projects/4
 
 ## Del A – Förstå kunden
 | Del | Innehåll |
