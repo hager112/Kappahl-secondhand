@@ -1,5 +1,6 @@
 using System.Text;
 using Kappahl.Api.Data;
+using Kappahl.Api.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
@@ -32,6 +33,11 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     });
 builder.Services.AddAuthorization();
 
+// Egna tjänster
+builder.Services.AddSingleton(TimeProvider.System);
+builder.Services.AddScoped<TokenService>();
+builder.Services.AddSingleton<LoginAttemptService>();
+
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 
@@ -61,7 +67,7 @@ if (app.Environment.IsDevelopment())
 app.UseCors("frontend");
 app.UseAuthentication();
 app.UseAuthorization();
-app.MapControllers();
+app.MapControllers(); 
 
 app.Run();
 
