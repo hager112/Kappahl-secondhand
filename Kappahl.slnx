@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Kappahl.Api/Kappahl.Api.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Kappahl.Tests/Kappahl.Tests.csproj" />
+  </Folder>
+</Solution>
