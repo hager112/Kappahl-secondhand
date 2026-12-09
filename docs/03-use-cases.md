@@ -133,7 +133,7 @@ flowchart LR
 1. Samordnaren öppnar "Översikt".
 2. Systemet visar per butik: antal inlämnade plagg, andel sålda och genomsnittlig tid på hängaren.
 3. Systemet markerar butiker där färre än 50 % av plaggen sålts inom 30 dagar.
-4. Samordnaren väljer en butik för att se detaljer.
+4. Samordnaren ser bara sammanställda siffror per butik, aldrig enskilda plagg (minsta möjliga behörighet).
 
 **Alternativa flöden:**
 - 2a. Samordnaren filtrerar på period, till exempel senaste 30 dagarna.
