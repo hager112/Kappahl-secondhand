@@ -1,14 +1,21 @@
 # AI-logg
 
-Läraren har gett klartecken till att använda AI som hjälpmedel i uppgiften. Jag har använt Claude (Anthropic). Valet av case, kundfrågorna jag skickade, uppsättningen i GitHub och granskningen av allt innehåll har jag gjort själv.
+## Del A – planering och design
 
-| Datum | Vad AI användes till | Vad jag själv gjorde |
-|---|---|---|
-| 30 nov | Hitta luckor i casebeskrivningen och få förslag på kundfrågor | Valde Kappahl. Bearbetade och skickade frågorna till kunden. |
-| 30 nov – 1 dec | Frågor om inställningar i GitHub Project | Skapade repo, fält, etiketter, milestones, automatiseringar och vyer. |
-| 1 dec | Utkast till 01-foretaget | Kontrollerade fakta mot källorna, bytte namn på en persona och strök påståenden som inte stämde. |
-| 2 dec | Utkast till use cases, user stories och missbruksberättelser | Granskade att varje story kopplar till ett use case och att prioriteringen går att bygga på en vecka. |
-| 7 dec | Uppdatera dokumenten efter kundens svar och skriva issues | Förde in kundsvaren, skapade alla epics, stories och missbruksberättelser i GitHub och fyllde i fälten. |
-| 7 dec | Bygga den klickbara prototypen utifrån use cases, user stories och kundens svar | Klickade igenom flödet för alla tre roller, tog skärmdumparna till wireframes och kontrollerade att varje vy kopplar till ett use case. |
+Jag valde Kappahl som case. Jag gick igenom casebeskrivningen, skrev mina egna kundfrågor och skickade dem till kunden. Sedan använde jag svaren för att uppdatera mina use cases och user stories.
 
-Jag kan förklara allt som lämnas in.
+Jag satte upp mitt repo och GitHub Project, skapade epics, stories, missbruksberättelser och tasks och prioriterade vad jag skulle hinna bygga på en vecka. Jag skrev företagsbeskrivningen och den tekniska planen. När jag granskade `01-foretaget` jämförde jag uppgifterna med källorna och tog bort påståenden som inte stämde.
+
+Jag ritade skisserna för hand och byggde den klickbara prototypen utifrån kundens svar och mina use cases. Sedan testade jag flödet för alla tre roller, tog skärmdumpar till mina wireframes och förklarade mina designval i `05-design`.
+
+### Efter lärarens feedback
+
+Jag uppdaterade den tekniska planen, förtydligade `UC-5` och ändrade tabellen så att det framgick vilken vy som hörde till varje story. Jag justerade också epics, milestones och de stories som var markerade som *Won’t* i GitHub.
+
+## Del B – arbetet hittills
+
+Jag skrev koden för databasen, testdata och inloggningen med JWT, inklusive spärren efter fem misslyckade inloggningsförsök. Jag byggde också funktionerna för prisförslag och registrering av plagg. Jag skrev testerna, körde dem lokalt och rättade fel innan jag gjorde commits och pull requests.
+
+## Så använde jag AI som stöd
+
+Claude hjälpte mig att förstå uppgiftens olika steg och reda ut frågor under arbetets gång. När jag skulle avgöra om en lösning fungerade gick jag tillbaka till kundens svar, provade flödet själv och kontrollerade resultatet.
