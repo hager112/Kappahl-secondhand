@@ -22,6 +22,14 @@ Logga in genom att välja ett testkonto. Huvudflödet för varje roll går att k
 | 6. Användare | ![Användare](Skärmbild%202026-12-07%20221610.png) | UC-6 |
 | 7. Ny användare | ![Ny användare](Skärmbild%202026-12-07%20221637.png) | UC-6 |
 
+## Skisser på papper
+Handritade skisser av de sex vyerna, ritade 2026-12-09.
+
+| Sida | Vyer | Bild |
+|---|---|---|
+| 1 | 1. Inloggning, 2. Ny inlämning, 3. Butikens plagg (början) | ![Skiss sida 1](skiss-1.jpeg) |
+| 2 | 3. Butikens plagg (tabell), 4. Översikt per butik, 5. Grundpriser, 6. Användare | ![Skiss sida 2](skiss-2.jpeg) |
+
 ## Story → vy
 Varje user story kopplad till den vy där den syns.
 
