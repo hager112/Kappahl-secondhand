@@ -39,6 +39,8 @@ builder.Services.AddScoped<TokenService>();
 builder.Services.AddSingleton<LoginAttemptService>();
 builder.Services.AddScoped<GarmentService>();
 builder.Services.AddScoped<InventoryService>();
+builder.Services.AddScoped<CategoryService>();
+builder.Services.AddScoped<StatsService>();
 
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
