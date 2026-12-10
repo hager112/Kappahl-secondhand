@@ -1,0 +1,49 @@
+# Bygger och testar appen vid varje push och pull request mot main
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  backend:
+    name: Backend - bygg och testa
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Återställ paket
+        run: dotnet restore Kappahl.slnx
+
+      - name: Bygg
+        run: dotnet build Kappahl.slnx --no-restore --configuration Release
+
+      - name: Kör tester
+        run: dotnet test Kappahl.slnx --no-build --configuration Release --verbosity normal
+
+  frontend:
+    name: Frontend - bygg
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: src/Kappahl.Web
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: src/Kappahl.Web/package-lock.json
+
+      - name: Installera paket
+        run: npm ci
+
+      - name: Bygg
+        run: npm run build 
