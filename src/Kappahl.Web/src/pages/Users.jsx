@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { api } from "../api";
+import { useAuth } from "../AuthContext";
 
 // Roller skickas som siffror till API:t
 const ROLES = [
@@ -12,6 +13,7 @@ const EMPTY = { name: "", email: "", password: "", role: 0, storeId: "" };
 
 // US-4.1 Skapa användare och US-4.2 Inaktivera konto
 export default function Users() {
+  const { user: me } = useAuth();
   const [users, setUsers] = useState([]);
   const [stores, setStores] = useState([]);
   const [form, setForm] = useState(EMPTY);
@@ -85,39 +87,47 @@ export default function Users() {
           <tr><th>Namn</th><th>E-post</th><th>Roll</th><th>Butik</th><th>Status</th><th></th></tr>
         </thead>
         <tbody>
-          {users.map((u) => (
-            <tr key={u.id}>
-              <td>{u.name}</td>
-              <td>{u.email}</td>
-              <td>{u.role}</td>
-              <td>{u.store ?? "–"}</td>
-              <td>{u.isActive ? "Aktiv" : <span className="muted">Inaktiv</span>}</td>
-              <td>
-                {u.isActive && (
-                  <button className="secondary" onClick={() => deactivate(u)}>Inaktivera</button>
-                )}
-              </td>
-            </tr>
-          ))}
+          {users.map((u) => {
+            // Man kan inte inaktivera sitt eget konto, därför visas ingen knapp där
+            const isMe = u.email === me?.email;
+            return (
+              <tr key={u.id}>
+                <td>{u.name}</td>
+                <td>{u.email}</td>
+                <td>{u.role}</td>
+                <td>{u.store ?? "–"}</td>
+                <td>{u.isActive ? "Aktiv" : <span className="muted">Inaktiv</span>}</td>
+                <td>
+                  {isMe ? (
+                    <span className="muted">Du</span>
+                  ) : (
+                    u.isActive && (
+                      <button className="secondary" onClick={() => deactivate(u)}>Inaktivera</button>
+                    )
+                  )}
+                </td>
+              </tr>
+            );
+          })}
         </tbody>
       </table>
 
-      <form className="card" onSubmit={createUser}>
+      <form className="card" onSubmit={createUser} autoComplete="off">
         <h2>Ny användare</h2>
         <div className="row">
           <div>
             <label htmlFor="name">Namn</label>
-            <input id="name" value={form.name} onChange={(e) => update("name", e.target.value)} required />
+            <input id="name" value={form.name} onChange={(e) => update("name", e.target.value)} autoComplete="off" required />
           </div>
           <div>
             <label htmlFor="email">E-post</label>
-            <input id="email" type="email" value={form.email} onChange={(e) => update("email", e.target.value)} required />
+            <input id="email" type="email" value={form.email} onChange={(e) => update("email", e.target.value)} autoComplete="off" required />
           </div>
         </div>
         <div className="row">
           <div>
             <label htmlFor="password">Tillfälligt lösenord (minst 8 tecken)</label>
-            <input id="password" type="password" minLength={8} value={form.password} onChange={(e) => update("password", e.target.value)} required />
+            <input id="password" type="password" minLength={8} value={form.password} onChange={(e) => update("password", e.target.value)} autoComplete="new-password" required />
           </div>
           <div>
             <label htmlFor="role">Roll</label>

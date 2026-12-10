@@ -27,7 +27,12 @@ export function AuthProvider({ children }) {
 
     // Rollen kan komma som text eller siffra, därför görs den om till text
     const role = typeof result.role === "number" ? ROLES[result.role] : result.role;
-    const loggedIn = { name: result.name, role, storeId: result.storeId };
+    const loggedIn = {
+      name: result.name,
+      email: email.trim().toLowerCase(),
+      role,
+      storeId: result.storeId,
+    };
 
     setToken(result.token);
     sessionStorage.setItem(USER_KEY, JSON.stringify(loggedIn));
