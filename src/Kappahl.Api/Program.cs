@@ -37,6 +37,7 @@ builder.Services.AddAuthorization();
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddScoped<TokenService>();
 builder.Services.AddSingleton<LoginAttemptService>();
+builder.Services.AddScoped<GarmentService>();
 
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
