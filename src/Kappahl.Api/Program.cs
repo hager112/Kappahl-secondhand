@@ -38,6 +38,7 @@ builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddScoped<TokenService>();
 builder.Services.AddSingleton<LoginAttemptService>();
 builder.Services.AddScoped<GarmentService>();
+builder.Services.AddScoped<InventoryService>();
 
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
@@ -68,9 +69,9 @@ if (app.Environment.IsDevelopment())
 app.UseCors("frontend");
 app.UseAuthentication();
 app.UseAuthorization();
-app.MapControllers(); 
+app.MapControllers();
 
 app.Run();
 
 // Gör Program synlig för integrationstesterna (WebApplicationFactory)
-public partial class Program { }
+public partial class Program { } 
