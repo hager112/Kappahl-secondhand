@@ -106,7 +106,9 @@ public class CoordinatorTests(TestFactory factory) : IClassFixture<TestFactory>
 
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
         var stores = await ReadList(response);
-        Assert.Equal(3, stores.Count);
+
+        // Minst de tre butikerna i testdatan. Admin kan ha skapat fler.
+        Assert.True(stores.Count >= 3);
 
         // Mölndal har inga plagg, så den ska visa 0 utan att något går sönder
         Assert.Contains(stores, s => s.GetProperty("registered").GetInt32() == 0);
