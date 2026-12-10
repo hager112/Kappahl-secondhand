@@ -1,14 +1,17 @@
 using System.ComponentModel.DataAnnotations;
 using Kappahl.Api.Models;
 
-namespace Kappahl.Api.Dtos; 
+namespace Kappahl.Api.Dtos;
 
-// Det som skickas in när ett plagg registreras (US-2.1)
+// Det som skickas in när ett plagg registreras (US-2.1).
+// Price och PriceComment används bara om personalen justerar priset (US-2.6).
 public record CreateGarmentRequest(
     [Required] Brand? Brand,
     [Required, Range(1, int.MaxValue, ErrorMessage = "Kategori måste väljas")] int CategoryId,
     [Required, StringLength(10, MinimumLength = 1)] string Size,
-    [Required] Condition? Condition);
+    [Required] Condition? Condition,
+    [Range(0, 100000)] decimal? Price = null,
+    [StringLength(200)] string? PriceComment = null);
 
 // Ett plagg som det visas i appen
 public record GarmentResponse(
@@ -29,4 +32,4 @@ public record GarmentResponse(
 public record SubmissionResponse(
     int Id,
     DateTime CreatedAt,
-    List<GarmentResponse> Garments);
+    List<GarmentResponse> Garments); 

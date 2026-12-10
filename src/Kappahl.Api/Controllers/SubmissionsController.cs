@@ -23,7 +23,22 @@ public class SubmissionsController(GarmentService garments) : ControllerBase
         return Created($"/api/submissions/{submission.Id}", submission);
     }
 
-    // US-2.1 Registrera plagg på inlämningen
+    // US-2.7 Visa inlämningen med alla plagg ("Den här inlämningen")
+    [HttpGet("{id:int}")]
+    public async Task<ActionResult<SubmissionResponse>> Get(int id)
+    {
+        if (StoreId is null) return Forbid();
+
+        var submission = await garments.GetSubmissionAsync(id, StoreId.Value);
+
+        // Inlämningen finns inte, eller tillhör en annan butik
+        if (submission is null)
+            return NotFound();
+
+        return submission;
+    }
+
+    // US-2.1 och US-2.6 Registrera plagg på inlämningen, med valfritt justerat pris
     [HttpPost("{id:int}/garments")]
     public async Task<ActionResult<GarmentResponse>> AddGarment(int id, CreateGarmentRequest request)
     {

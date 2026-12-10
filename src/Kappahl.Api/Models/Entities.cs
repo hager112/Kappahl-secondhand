@@ -5,7 +5,7 @@ public enum Brand { Kappahl, Newbie }
 public enum Condition { A, B, C }
 public enum GarmentStatus { TillSalu, Salt }
 
-public class Store
+public class Store 
 {
     public int Id { get; set; }
     public string Name { get; set; } = "";
