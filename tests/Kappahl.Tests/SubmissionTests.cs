@@ -8,6 +8,7 @@ namespace Kappahl.Tests;
 public class SubmissionTests(TestFactory factory) : IClassFixture<TestFactory>
 {
     // Ytterplagg har kategori-id 1 och grundpris 100 kr i testdatan.
+    // Skick B ger faktor 0,7, alltså prisförslaget 70 kr. 20 % ger spannet 56–84 kr.
     private const int Ytterplagg = 1;
 
     // Enum-värden skickas som siffror: Brand Kappahl = 0, Condition B = 1.
@@ -36,13 +37,18 @@ public class SubmissionTests(TestFactory factory) : IClassFixture<TestFactory>
         return json.GetProperty("id").GetInt32();
     }
 
-    private static object Garment(int categoryId = Ytterplagg, string size = "M") => new
+    private static object Garment(
+        int categoryId = Ytterplagg, string size = "M", decimal? price = null, string? priceComment = null) => new
     {
         brand = Kappahl,
         categoryId,
         size,
-        condition = SkickB
+        condition = SkickB,
+        price,
+        priceComment
     };
+
+    // ---------- US-2.1 Registrera plagg ----------
 
     [Fact]
     public async Task Butikspersonal_registrerar_plagg_och_far_prisforslag_och_nummer()
@@ -125,5 +131,100 @@ public class SubmissionTests(TestFactory factory) : IClassFixture<TestFactory>
         var response = await client.PostAsync("/api/submissions", null);
 
         Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+    }
+
+    // ---------- US-2.7 Flera plagg på samma inlämning ----------
+
+    [Fact]
+    public async Task Inlamningen_visar_alla_registrerade_plagg()
+    {
+        var client = await LoginAs("amira@test.se");
+        var submissionId = await CreateSubmission(client);
+        await client.PostAsJsonAsync($"/api/submissions/{submissionId}/garments", Garment());
+        await client.PostAsJsonAsync($"/api/submissions/{submissionId}/garments", Garment(size: "L"));
+
+        var response = await client.GetAsync($"/api/submissions/{submissionId}");
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        var json = await response.Content.ReadFromJsonAsync<JsonElement>();
+        Assert.Equal(2, json.GetProperty("garments").GetArrayLength());
+    }
+
+    [Fact]
+    public async Task Personal_i_annan_butik_kan_inte_se_inlamningen()
+    {
+        var amira = await LoginAs("amira@test.se");
+        var submissionId = await CreateSubmission(amira);
+
+        var lina = await LoginAs("lina@test.se");
+        var response = await lina.GetAsync($"/api/submissions/{submissionId}");
+
+        Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+    }
+
+    // ---------- US-2.6 Justera pris med motivering ----------
+
+    [Fact]
+    public async Task Justerat_pris_inom_20_procent_med_motivering_sparas()
+    {
+        var client = await LoginAs("amira@test.se");
+        var submissionId = await CreateSubmission(client);
+
+        var response = await client.PostAsJsonAsync($"/api/submissions/{submissionId}/garments",
+            Garment(price: 80, priceComment: "Nästan oanvänd"));
+
+        Assert.Equal(HttpStatusCode.Created, response.StatusCode);
+        var json = await response.Content.ReadFromJsonAsync<JsonElement>();
+        Assert.Equal(70m, json.GetProperty("suggestedPrice").GetDecimal());
+        Assert.Equal(80m, json.GetProperty("price").GetDecimal());
+        Assert.Equal("Nästan oanvänd", json.GetProperty("priceComment").GetString());
+    }
+
+    [Fact]
+    public async Task Justerat_pris_utan_motivering_ger_400()
+    {
+        var client = await LoginAs("amira@test.se");
+        var submissionId = await CreateSubmission(client);
+
+        var response = await client.PostAsJsonAsync($"/api/submissions/{submissionId}/garments",
+            Garment(price: 80));
+
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task Pris_mer_an_20_procent_over_forslaget_ger_400()
+    {
+        var client = await LoginAs("amira@test.se");
+        var submissionId = await CreateSubmission(client);
+
+        var response = await client.PostAsJsonAsync($"/api/submissions/{submissionId}/garments",
+            Garment(price: 85, priceComment: "Märkesplagg"));
+
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task Pris_mer_an_20_procent_under_forslaget_ger_400()
+    {
+        var client = await LoginAs("amira@test.se");
+        var submissionId = await CreateSubmission(client);
+
+        var response = await client.PostAsJsonAsync($"/api/submissions/{submissionId}/garments",
+            Garment(price: 50, priceComment: "Liten fläck"));
+
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task Samma_pris_som_forslaget_kraver_ingen_motivering()
+    {
+        var client = await LoginAs("amira@test.se");
+        var submissionId = await CreateSubmission(client);
+
+        var response = await client.PostAsJsonAsync($"/api/submissions/{submissionId}/garments",
+            Garment(price: 70));
+
+        Assert.Equal(HttpStatusCode.Created, response.StatusCode);
     }
 } 
