@@ -41,6 +41,7 @@ builder.Services.AddScoped<GarmentService>();
 builder.Services.AddScoped<InventoryService>();
 builder.Services.AddScoped<CategoryService>();
 builder.Services.AddScoped<StatsService>();
+builder.Services.AddScoped<AdminService>();
 
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
