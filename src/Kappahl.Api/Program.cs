@@ -46,7 +46,7 @@ builder.Services.AddScoped<AdminService>();
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 
-// Tillåt React-frontend att anropa API:t
+// Tillåt React-frontend att anropa API:t när den körs separat lokalt
 var allowedOrigins = builder.Configuration.GetSection("Cors:Origins").Get<string[]>()
     ?? ["http://localhost:5173"];
 builder.Services.AddCors(options => options.AddPolicy("frontend", policy => policy
@@ -69,10 +69,17 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
 }
 
+// I drift ligger den byggda React-appen i wwwroot och visas av samma server
+app.UseDefaultFiles();
+app.UseStaticFiles();
+
 app.UseCors("frontend");
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
+
+// Sidor som /inlamning och /oversikt hanteras av React, så de får index.html
+app.MapFallbackToFile("index.html");
 
 app.Run();
 
