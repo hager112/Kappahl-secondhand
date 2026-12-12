@@ -6,7 +6,7 @@ Verktyg för inlämning, gradering och prissättning av second hand-barnkläder 
 - **Publicerad app:** https://kappahl-secondhand.onrender.com
 - **Klickbar prototyp:** https://claude.ai/artifact/NxF2GdSUaUwdcXQ52KWqpT
 - **GitHub Project:** https://github.com/users/hager112/projects/4
-- **Demovideo:** (länk läggs till)
+- **Demovideo:** bifogad i inlämningen på Learnpoint
 
 > Appen körs på Renders gratisplan. Den somnar efter en stund utan trafik, så första sidladdningen kan ta upp till en minut. Databasen återställs till testdata när tjänsten startar om.
 
